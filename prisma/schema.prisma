@@ -1,0 +1,127 @@
+// CRIC IQ PLAY - Football Strategy Platform
+// Prisma Schema for Next.js 14 + Neon PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Users ────────────────────────────────────────────────────────────────────
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique @db.VarChar(64)
+  email        String   @unique @db.VarChar(320)
+  passwordHash String   @db.Text
+  name         String?  @db.VarChar(128)
+  totalPoints  Int      @default(0)
+  teamsCreated Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  teams        Team[]
+
+  @@map("users")
+}
+
+// ─── Matches ──────────────────────────────────────────────────────────────────
+
+model Match {
+  id          Int          @id @default(autoincrement())
+  homeTeam    String       @db.VarChar(128)
+  awayTeam    String       @db.VarChar(128)
+  league      String       @db.VarChar(128)
+  venue       String?      @db.VarChar(256)
+  matchDate   DateTime
+  status      MatchStatus  @default(UPCOMING)
+  homeScore   Int?
+  awayScore   Int?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  players     Player[]
+  teams       Team[]
+
+  @@map("matches")
+}
+
+enum MatchStatus {
+  UPCOMING
+  LIVE
+  COMPLETED
+  CANCELLED
+}
+
+// ─── Players ──────────────────────────────────────────────────────────────────
+
+model Player {
+  id                Int          @id @default(autoincrement())
+  matchId           Int
+  name              String       @db.VarChar(128)
+  teamName          String       @db.VarChar(128)
+  position          Position
+  jerseyNumber      Int?
+  seasonGoals       Int          @default(0)
+  seasonAssists     Int          @default(0)
+  seasonAppearances Int          @default(0)
+  form              Float        @default(0)
+  minutesPlayed     Int          @default(0)
+  goalsScored       Int          @default(0)
+  assists           Int          @default(0)
+  cleanSheet        Boolean      @default(false)
+  saves             Int          @default(0)
+  yellowCards       Int          @default(0)
+  redCards          Int          @default(0)
+  bonusPoints       Int          @default(0)
+  totalPoints       Int          @default(0)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  match             Match        @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  teamPlayers       TeamPlayer[]
+
+  @@map("players")
+}
+
+enum Position {
+  GK
+  DEF
+  MID
+  FWD
+}
+
+// ─── Teams ────────────────────────────────────────────────────────────────────
+
+model Team {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  matchId     Int
+  name        String   @db.VarChar(128)
+  totalPoints Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  match       Match        @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  players     TeamPlayer[]
+
+  @@unique([userId, matchId])
+  @@map("teams")
+}
+
+// ─── Team Players (junction) ──────────────────────────────────────────────────
+
+model TeamPlayer {
+  id       Int @id @default(autoincrement())
+  teamId   Int
+  playerId Int
+
+  team     Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, playerId])
+  @@map("team_players")
+}

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-brand-50:  oklch(97% 0.02 145);
+  --color-brand-100: oklch(93% 0.05 145);
+  --color-brand-200: oklch(86% 0.10 145);
+  --color-brand-300: oklch(76% 0.15 145);
+  --color-brand-400: oklch(64% 0.18 145);
+  --color-brand-500: oklch(52% 0.20 145);
+  --color-brand-600: oklch(42% 0.18 145);
+  --color-brand-700: oklch(33% 0.15 145);
+  --color-brand-800: oklch(25% 0.10 145);
+  --color-brand-900: oklch(18% 0.07 145);
+  --color-brand-950: oklch(12% 0.04 145);
+
+  /* Semantic Tokens */
+  --color-background: oklch(98% 0.005 145);
+  --color-foreground: oklch(15% 0.02 145);
+  --color-surface:    oklch(100% 0 0);
+  --color-surface-2:  oklch(96% 0.01 145);
+  --color-border:     oklch(88% 0.02 145);
+  --color-muted:      oklch(55% 0.02 145);
+
+  /* Typography */
+  --font-sans:    "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 640px) { .container { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 1024px) { .container { padding-left: 2rem; padding-right: 2rem; } }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  border-radius: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+.btn-primary { background-color: var(--color-brand-600); color: white; }
+.btn-primary:hover { background-color: var(--color-brand-700); }
+.btn-secondary { background-color: transparent; color: var(--color-brand-700); border: 1.5px solid var(--color-brand-300); }
+.btn-secondary:hover { background-color: var(--color-brand-50); border-color: var(--color-brand-500); }
+.btn-ghost { background-color: transparent; color: var(--color-foreground); }
+.btn-ghost:hover { background-color: var(--color-surface-2); }
+.btn-lg { font-size: 1rem; padding: 0.75rem 1.75rem; border-radius: 0.875rem; }
+.btn-sm { font-size: 0.8125rem; padding: 0.375rem 0.875rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: var(--color-foreground);
+  transition: border-color 0.15s;
+  outline: none;
+}
+.input:focus { border-color: var(--color-brand-500); box-shadow: 0 0 0 3px oklch(52% 0.20 145 / 0.12); }
+.input::placeholder { color: var(--color-muted); }
+
+.label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--color-foreground); margin-bottom: 0.375rem; }
+
+.badge { display: inline-flex; align-items: center; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.625rem; border-radius: 9999px; line-height: 1; }
+.badge-green  { background-color: oklch(93% 0.05 145); color: oklch(33% 0.15 145); }
+.badge-blue   { background-color: oklch(93% 0.05 230); color: oklch(33% 0.15 230); }
+.badge-yellow { background-color: oklch(95% 0.08 90);  color: oklch(38% 0.12 90);  }
+.badge-red    { background-color: oklch(94% 0.05 25);  color: oklch(38% 0.15 25);  }
+.badge-gray   { background-color: oklch(93% 0.01 145); color: oklch(40% 0.02 145); }
+
+.pos-gk  { background-color: oklch(95% 0.08 90);  color: oklch(38% 0.12 90);  }
+.pos-def { background-color: oklch(93% 0.05 230); color: oklch(33% 0.15 230); }
+.pos-mid { background-color: oklch(93% 0.05 145); color: oklch(33% 0.15 145); }
+.pos-fwd { background-color: oklch(94% 0.05 25);  color: oklch(38% 0.15 25);  }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: fade-in 0.3s ease forwards; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
